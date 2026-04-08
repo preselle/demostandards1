@@ -1,0 +1,1246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Brewed & Co. — Specialty Coffee & Café</title>
+  <meta name="description" content="Brewed & Co. is your neighborhood's favorite specialty coffee shop. Handcrafted espresso, freshly baked pastries, and a warm space to slow down." />
+  <meta property="og:title" content="Brewed & Co. — Specialty Coffee & Café" />
+  <meta property="og:description" content="Handcrafted espresso, freshly baked pastries, and a warm place to slow down." />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#1a0e07" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    /* ─── CSS Variables ─────────────────────────────────── */
+    :root {
+      --espresso:   #1a0e07;
+      --roast:      #2d1a0e;
+      --mahogany:   #4a2c17;
+      --caramel:    #c4813a;
+      --gold:       #d4a055;
+      --cream:      #f5ede0;
+      --linen:      #faf6f0;
+      --milk:       #fff8f0;
+      --sage:       #7a8c6e;
+      --warm-gray:  #8a7b6e;
+      --ff-display: 'Playfair Display', Georgia, serif;
+      --ff-serif:   'Cormorant Garamond', Georgia, serif;
+      --ff-sans:    'DM Sans', system-ui, sans-serif;
+      --ease-expo:  cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* ─── Reset & Base ──────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body {
+      background: var(--milk);
+      color: var(--espresso);
+      font-family: var(--ff-sans);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    img { display: block; max-width: 100%; }
+    a { text-decoration: none; color: inherit; }
+
+    /* ─── Utility ───────────────────────────────────────── */
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 clamp(1.25rem, 5vw, 3rem); }
+    .label {
+      font-family: var(--ff-sans);
+      font-size: 0.65rem;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--caramel);
+    }
+    .serif { font-family: var(--ff-serif); }
+    .grain-overlay {
+      position: relative;
+    }
+    .grain-overlay::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 1;
+    }
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      font-family: var(--ff-sans); font-size: 0.8rem;
+      font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase;
+      padding: 0.85rem 2rem; border: none; cursor: pointer;
+      transition: all 0.3s var(--ease-expo); position: relative; overflow: hidden;
+    }
+    .btn-primary {
+      background: var(--caramel); color: #fff;
+    }
+    .btn-primary::after {
+      content: ''; position: absolute; inset: 0;
+      background: var(--espresso);
+      transform: translateX(-101%);
+      transition: transform 0.4s var(--ease-expo);
+    }
+    .btn-primary:hover::after { transform: translateX(0); }
+    .btn-primary span { position: relative; z-index: 1; }
+    .btn-outline {
+      background: transparent; color: var(--cream);
+      border: 1px solid rgba(245,237,224,0.4);
+    }
+    .btn-outline:hover { background: rgba(245,237,224,0.1); border-color: var(--cream); }
+    .divider {
+      width: 3rem; height: 1px; background: var(--caramel); display: block;
+    }
+
+    /* ─── NAV ───────────────────────────────────────────── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      padding: 1.5rem 0;
+      transition: all 0.4s var(--ease-expo);
+    }
+    nav.scrolled {
+      background: rgba(26,14,7,0.95);
+      backdrop-filter: blur(12px);
+      padding: 1rem 0;
+      box-shadow: 0 1px 0 rgba(196,129,58,0.2);
+    }
+    .nav-inner {
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .nav-logo {
+      font-family: var(--ff-display);
+      font-size: 1.5rem; font-weight: 700;
+      color: var(--cream);
+      letter-spacing: 0.02em;
+    }
+    .nav-logo span { color: var(--caramel); }
+    .nav-links {
+      display: flex; gap: 2.5rem; list-style: none;
+    }
+    .nav-links a {
+      font-family: var(--ff-sans); font-size: 0.75rem;
+      font-weight: 400; letter-spacing: 0.15em; text-transform: uppercase;
+      color: rgba(245,237,224,0.7);
+      transition: color 0.2s;
+      position: relative;
+    }
+    .nav-links a::after {
+      content: ''; position: absolute; bottom: -4px; left: 0;
+      width: 0; height: 1px; background: var(--caramel);
+      transition: width 0.3s var(--ease-expo);
+    }
+    .nav-links a:hover { color: var(--cream); }
+    .nav-links a:hover::after { width: 100%; }
+    .nav-cta {
+      font-family: var(--ff-sans); font-size: 0.7rem;
+      letter-spacing: 0.15em; text-transform: uppercase;
+      color: var(--caramel); border: 1px solid var(--caramel);
+      padding: 0.5rem 1.2rem;
+      transition: all 0.3s;
+    }
+    .nav-cta:hover { background: var(--caramel); color: #fff; }
+    .hamburger {
+      display: none; flex-direction: column; gap: 5px;
+      cursor: pointer; padding: 0.25rem;
+    }
+    .hamburger span {
+      display: block; width: 24px; height: 1.5px;
+      background: var(--cream); transition: all 0.3s;
+    }
+
+    /* ─── HERO ──────────────────────────────────────────── */
+    #home {
+      min-height: 100vh;
+      background: var(--espresso);
+      position: relative; overflow: hidden;
+      display: flex; flex-direction: column;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 70% 50%, rgba(74,44,23,0.5) 0%, transparent 70%),
+        radial-gradient(ellipse 50% 80% at 10% 80%, rgba(196,129,58,0.12) 0%, transparent 60%),
+        linear-gradient(160deg, #1a0e07 0%, #2d1a0e 50%, #1a0e07 100%);
+    }
+    .hero-circles {
+      position: absolute; inset: 0; pointer-events: none;
+    }
+    .hero-circle {
+      position: absolute; border-radius: 50%;
+      border: 1px solid rgba(196,129,58,0.12);
+    }
+    .hero-circle:nth-child(1) { width: 600px; height: 600px; right: -150px; top: -100px; }
+    .hero-circle:nth-child(2) { width: 900px; height: 900px; right: -350px; top: -300px; }
+    .hero-circle:nth-child(3) { width: 380px; height: 380px; right: 5%; top: 15%; animation: slow-spin 40s linear infinite; }
+    @keyframes slow-spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .hero-content {
+      position: relative; z-index: 2;
+      flex: 1; display: flex; align-items: center;
+      padding-top: 8rem;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem; align-items: center;
+    }
+    .hero-text { animation: fadeUp 1s var(--ease-expo) both; }
+    .hero-eyebrow {
+      display: flex; align-items: center; gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    .hero-eyebrow-line { width: 2rem; height: 1px; background: var(--caramel); }
+    .hero-h1 {
+      font-family: var(--ff-display);
+      font-size: clamp(3rem, 5.5vw, 5.5rem);
+      font-weight: 700;
+      color: var(--cream);
+      line-height: 1.05;
+      margin-bottom: 1.5rem;
+    }
+    .hero-h1 em {
+      font-style: italic;
+      color: var(--caramel);
+    }
+    .hero-sub {
+      font-family: var(--ff-serif);
+      font-size: clamp(1rem, 1.5vw, 1.25rem);
+      font-weight: 300;
+      color: rgba(245,237,224,0.65);
+      max-width: 40ch;
+      margin-bottom: 2.5rem;
+      line-height: 1.7;
+    }
+    .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .hero-visual {
+      position: relative;
+      animation: fadeUp 1s 0.2s var(--ease-expo) both;
+    }
+    .hero-img-wrap {
+      position: relative;
+      border-radius: 2px;
+      overflow: hidden;
+      aspect-ratio: 4/5;
+      max-height: 540px;
+    }
+    .hero-img-wrap img {
+      width: 100%; height: 100%; object-fit: cover;
+      transform: scale(1.05);
+      animation: heroImgReveal 1.5s 0.3s var(--ease-expo) both;
+    }
+    @keyframes heroImgReveal {
+      from { transform: scale(1.15); }
+      to   { transform: scale(1.05); }
+    }
+    .hero-img-accent {
+      position: absolute;
+      bottom: -1.5rem; left: -1.5rem;
+      width: 120px; height: 120px;
+      border: 1px solid rgba(196,129,58,0.4);
+      pointer-events: none;
+    }
+    .hero-img-accent2 {
+      position: absolute;
+      top: -1.5rem; right: -1.5rem;
+      width: 80px; height: 80px;
+      border: 1px solid rgba(196,129,58,0.25);
+      pointer-events: none;
+    }
+    .hero-badge {
+      position: absolute; bottom: 2rem; left: -2rem;
+      background: var(--caramel);
+      padding: 1.25rem 1.5rem;
+      text-align: center;
+    }
+    .hero-badge-num {
+      font-family: var(--ff-display);
+      font-size: 2rem; font-weight: 700;
+      color: #fff; line-height: 1;
+    }
+    .hero-badge-txt {
+      font-size: 0.6rem; letter-spacing: 0.15em;
+      text-transform: uppercase; color: rgba(255,255,255,0.8);
+      margin-top: 0.2rem;
+    }
+    .hero-scroll {
+      position: absolute; bottom: 2rem; left: 50%;
+      transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center;
+      gap: 0.75rem; color: rgba(245,237,224,0.4);
+      font-size: 0.6rem; letter-spacing: 0.2em; text-transform: uppercase;
+      animation: bounce 2s infinite;
+    }
+    .hero-scroll-line {
+      width: 1px; height: 3rem;
+      background: linear-gradient(to bottom, rgba(196,129,58,0.6), transparent);
+    }
+    @keyframes bounce {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(6px); }
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ─── MARQUEE STRIP ─────────────────────────────────── */
+    .marquee-strip {
+      background: var(--caramel);
+      padding: 0.8rem 0; overflow: hidden;
+      white-space: nowrap;
+    }
+    .marquee-inner {
+      display: inline-flex; gap: 0;
+      animation: marquee 20s linear infinite;
+    }
+    .marquee-item {
+      display: inline-flex; align-items: center; gap: 1.5rem;
+      font-family: var(--ff-display); font-style: italic;
+      font-size: 0.9rem; color: #fff;
+      padding: 0 2.5rem;
+    }
+    .marquee-dot { width: 4px; height: 4px; background: rgba(255,255,255,0.5); border-radius: 50%; }
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+
+    /* ─── ABOUT ─────────────────────────────────────────── */
+    #about { padding: clamp(5rem, 10vw, 9rem) 0; background: var(--linen); }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(3rem, 8vw, 7rem);
+      align-items: center;
+    }
+    .about-imgs {
+      position: relative;
+    }
+    .about-img-main {
+      width: 80%; aspect-ratio: 3/4;
+      object-fit: cover;
+      margin-left: auto;
+    }
+    .about-img-second {
+      position: absolute;
+      bottom: -3rem; left: 0;
+      width: 52%; aspect-ratio: 1;
+      object-fit: cover;
+      border: 6px solid var(--linen);
+    }
+    .about-img-line {
+      position: absolute; top: 2rem; right: -1rem;
+      width: 1px; height: 60%;
+      background: linear-gradient(to bottom, var(--caramel), transparent);
+    }
+    .about-text {}
+    .about-h2 {
+      font-family: var(--ff-display);
+      font-size: clamp(2.2rem, 3.5vw, 3.5rem);
+      font-weight: 600; line-height: 1.1;
+      margin: 1rem 0 1.5rem;
+    }
+    .about-h2 em { font-style: italic; color: var(--caramel); }
+    .about-body {
+      font-family: var(--ff-serif);
+      font-size: 1.15rem; font-weight: 300;
+      color: var(--mahogany);
+      line-height: 1.9; margin-bottom: 1.5rem;
+    }
+    .about-stats {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem; margin: 2.5rem 0;
+      border-top: 1px solid rgba(74,44,23,0.12);
+      padding-top: 2rem;
+    }
+    .stat-num {
+      font-family: var(--ff-display);
+      font-size: 2.2rem; font-weight: 700;
+      color: var(--caramel); line-height: 1;
+    }
+    .stat-label {
+      font-size: 0.7rem; letter-spacing: 0.15em;
+      text-transform: uppercase; color: var(--warm-gray);
+      margin-top: 0.3rem;
+    }
+    .vibes {
+      display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1.5rem 0;
+    }
+    .vibe-tag {
+      font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase;
+      border: 1px solid rgba(74,44,23,0.2);
+      padding: 0.4rem 0.9rem; color: var(--mahogany);
+    }
+
+    /* ─── MENU ──────────────────────────────────────────── */
+    #menu { padding: clamp(5rem, 10vw, 9rem) 0; background: var(--espresso); position: relative; overflow: hidden; }
+    .menu-bg-text {
+      position: absolute; top: 50%; left: 50%;
+      transform: translate(-50%,-50%);
+      font-family: var(--ff-display);
+      font-size: clamp(8rem, 20vw, 20rem);
+      font-weight: 700; color: rgba(255,255,255,0.02);
+      white-space: nowrap; pointer-events: none;
+      user-select: none;
+    }
+    .menu-header { text-align: center; margin-bottom: 4rem; position: relative; z-index: 2; }
+    .menu-header .label { color: var(--gold); }
+    .menu-h2 {
+      font-family: var(--ff-display);
+      font-size: clamp(2.2rem, 4vw, 3.5rem);
+      font-weight: 700; color: var(--cream);
+      margin: 0.75rem 0 1rem;
+    }
+    .menu-h2 em { font-style: italic; color: var(--caramel); }
+    .menu-desc {
+      font-family: var(--ff-serif); font-size: 1.1rem; font-weight: 300;
+      color: rgba(245,237,224,0.55); max-width: 50ch; margin: 0 auto;
+    }
+    .menu-tabs {
+      display: flex; justify-content: center; gap: 0; margin-bottom: 3rem;
+      border-bottom: 1px solid rgba(245,237,224,0.1);
+      position: relative; z-index: 2;
+    }
+    .menu-tab {
+      font-family: var(--ff-sans); font-size: 0.72rem;
+      letter-spacing: 0.15em; text-transform: uppercase;
+      color: rgba(245,237,224,0.45); padding: 0.75rem 1.5rem;
+      cursor: pointer; border-bottom: 2px solid transparent;
+      margin-bottom: -1px; transition: all 0.3s;
+      background: none; border-top: none; border-left: none; border-right: none;
+    }
+    .menu-tab:hover { color: var(--cream); }
+    .menu-tab.active { color: var(--gold); border-bottom-color: var(--gold); }
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 1px;
+      background: rgba(245,237,224,0.06);
+      position: relative; z-index: 2;
+    }
+    .menu-panel { display: none; }
+    .menu-panel.active { display: contents; }
+    .menu-card {
+      background: rgba(26,14,7,0.6);
+      padding: 2rem;
+      transition: background 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+    .menu-card::before {
+      content: ''; position: absolute;
+      top: 0; left: 0; right: 0; height: 2px;
+      background: linear-gradient(to right, var(--caramel), transparent);
+      transform: scaleX(0); transform-origin: left;
+      transition: transform 0.4s var(--ease-expo);
+    }
+    .menu-card:hover { background: rgba(45,26,14,0.8); }
+    .menu-card:hover::before { transform: scaleX(1); }
+    .menu-card-top {
+      display: flex; justify-content: space-between;
+      align-items: flex-start; margin-bottom: 0.75rem;
+    }
+    .menu-item-name {
+      font-family: var(--ff-display);
+      font-size: 1.1rem; font-weight: 600;
+      color: var(--cream); line-height: 1.2;
+    }
+    .menu-price {
+      font-family: var(--ff-serif);
+      font-size: 1.1rem; font-style: italic;
+      color: var(--gold); white-space: nowrap;
+      margin-left: 1rem;
+    }
+    .menu-item-desc {
+      font-family: var(--ff-serif); font-size: 0.95rem; font-weight: 300;
+      color: rgba(245,237,224,0.5); line-height: 1.6;
+    }
+    .menu-badges { display: flex; gap: 0.4rem; margin-top: 1rem; flex-wrap: wrap; }
+    .menu-badge {
+      font-size: 0.58rem; letter-spacing: 0.12em; text-transform: uppercase;
+      padding: 0.25rem 0.6rem;
+      border: 1px solid rgba(196,129,58,0.3);
+      color: var(--caramel);
+    }
+    .menu-footer {
+      text-align: center; margin-top: 3rem;
+      position: relative; z-index: 2;
+    }
+
+    /* ─── GALLERY ───────────────────────────────────────── */
+    #gallery { padding: clamp(5rem, 10vw, 9rem) 0; background: var(--cream); }
+    .gallery-header { margin-bottom: 3rem; }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      grid-template-rows: repeat(2, 220px);
+      gap: 1rem;
+    }
+    .gallery-item {
+      overflow: hidden; position: relative;
+    }
+    .gallery-item img {
+      width: 100%; height: 100%; object-fit: cover;
+      transition: transform 0.6s var(--ease-expo);
+    }
+    .gallery-item:hover img { transform: scale(1.08); }
+    .gallery-item:nth-child(1) { grid-column: span 5; grid-row: span 2; }
+    .gallery-item:nth-child(2) { grid-column: span 4; }
+    .gallery-item:nth-child(3) { grid-column: span 3; }
+    .gallery-item:nth-child(4) { grid-column: span 3; }
+    .gallery-item:nth-child(5) { grid-column: span 4; }
+
+    /* ─── CONTACT ───────────────────────────────────────── */
+    #contact { padding: clamp(5rem, 10vw, 9rem) 0; background: var(--linen); }
+    .contact-grid {
+      display: grid; grid-template-columns: 1fr 1.2fr; gap: 5rem;
+    }
+    .contact-info {}
+    .contact-h2 {
+      font-family: var(--ff-display);
+      font-size: clamp(2.2rem, 3.5vw, 3.2rem);
+      font-weight: 600; line-height: 1.1;
+      margin: 0.75rem 0 1.5rem;
+    }
+    .contact-h2 em { font-style: italic; color: var(--caramel); }
+    .contact-body {
+      font-family: var(--ff-serif); font-size: 1.05rem; font-weight: 300;
+      color: var(--mahogany); line-height: 1.8; margin-bottom: 2.5rem;
+    }
+    .contact-details { display: flex; flex-direction: column; gap: 1.25rem; }
+    .contact-detail {
+      display: flex; gap: 1rem; align-items: flex-start;
+    }
+    .contact-icon {
+      width: 2.5rem; height: 2.5rem;
+      border: 1px solid rgba(74,44,23,0.2);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem; flex-shrink: 0;
+    }
+    .contact-detail-label {
+      font-size: 0.6rem; letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--warm-gray); margin-bottom: 0.15rem;
+    }
+    .contact-detail-val {
+      font-family: var(--ff-serif); font-size: 1rem; font-weight: 400;
+      color: var(--espresso);
+    }
+    .hours-grid { display: flex; flex-direction: column; gap: 0.4rem; margin-top: 0.25rem; }
+    .hours-row {
+      display: flex; justify-content: space-between;
+      font-family: var(--ff-serif); font-size: 0.9rem;
+      color: var(--mahogany);
+    }
+    .hours-row span:last-child { color: var(--warm-gray); }
+    .map-wrap {
+      margin-top: 2rem;
+      width: 100%; height: 220px;
+      background: rgba(74,44,23,0.08);
+      border: 1px solid rgba(74,44,23,0.12);
+      overflow: hidden;
+    }
+    .map-wrap iframe { width: 100%; height: 100%; border: none; }
+    .map-placeholder {
+      width: 100%; height: 100%;
+      display: flex; align-items: center; justify-content: center;
+      flex-direction: column; gap: 0.5rem;
+      color: var(--warm-gray);
+    }
+    .map-placeholder-icon { font-size: 2rem; }
+    .map-placeholder-txt { font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; }
+    /* Form */
+    .contact-form-wrap {
+      background: #fff;
+      padding: clamp(2rem, 4vw, 3rem);
+      box-shadow: 0 4px 40px rgba(26,14,7,0.06);
+    }
+    .form-title {
+      font-family: var(--ff-display);
+      font-size: 1.5rem; font-weight: 600;
+      color: var(--espresso); margin-bottom: 0.25rem;
+    }
+    .form-subtitle {
+      font-family: var(--ff-serif); font-size: 0.95rem; font-weight: 300;
+      color: var(--warm-gray); margin-bottom: 2rem;
+    }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .form-group { margin-bottom: 1.25rem; }
+    .form-label {
+      display: block; font-size: 0.65rem; letter-spacing: 0.15em;
+      text-transform: uppercase; color: var(--warm-gray); margin-bottom: 0.5rem;
+    }
+    .form-input, .form-select, .form-textarea {
+      width: 100%; font-family: var(--ff-sans); font-size: 0.9rem;
+      border: 1px solid rgba(74,44,23,0.15); background: var(--linen);
+      padding: 0.8rem 1rem; color: var(--espresso);
+      transition: border-color 0.2s, background 0.2s;
+      outline: none;
+    }
+    .form-input:focus, .form-select:focus, .form-textarea:focus {
+      border-color: var(--caramel); background: #fff;
+    }
+    .form-textarea { resize: vertical; min-height: 120px; }
+    .form-select { appearance: none; }
+    .form-submit {
+      width: 100%; padding: 1rem;
+      background: var(--espresso); color: var(--cream);
+      font-family: var(--ff-sans); font-size: 0.78rem;
+      letter-spacing: 0.15em; text-transform: uppercase;
+      border: none; cursor: pointer;
+      transition: background 0.3s;
+    }
+    .form-submit:hover { background: var(--caramel); }
+    .form-success {
+      display: none; text-align: center; padding: 2rem;
+    }
+    .form-success-icon { font-size: 2.5rem; margin-bottom: 0.75rem; }
+    .socials { display: flex; gap: 0.75rem; margin-top: 2rem; }
+    .social-link {
+      width: 2.5rem; height: 2.5rem;
+      border: 1px solid rgba(74,44,23,0.2);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--mahogany); font-size: 0.9rem;
+      transition: all 0.3s;
+    }
+    .social-link:hover { background: var(--caramel); border-color: var(--caramel); color: #fff; }
+
+    /* ─── FOOTER ────────────────────────────────────────── */
+    footer {
+      background: var(--espresso);
+      padding: 4rem 0 2rem;
+    }
+    .footer-top {
+      display: grid; grid-template-columns: 1.5fr 1fr 1fr;
+      gap: 3rem; padding-bottom: 3rem;
+      border-bottom: 1px solid rgba(245,237,224,0.08);
+    }
+    .footer-brand {}
+    .footer-logo {
+      font-family: var(--ff-display);
+      font-size: 1.6rem; font-weight: 700; color: var(--cream);
+      margin-bottom: 1rem;
+    }
+    .footer-logo span { color: var(--caramel); }
+    .footer-tagline {
+      font-family: var(--ff-serif); font-size: 0.95rem; font-weight: 300;
+      color: rgba(245,237,224,0.4); line-height: 1.7;
+      max-width: 30ch; margin-bottom: 1.5rem;
+    }
+    .footer-col-title {
+      font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--caramel); margin-bottom: 1.25rem;
+    }
+    .footer-links { list-style: none; display: flex; flex-direction: column; gap: 0.75rem; }
+    .footer-links a {
+      font-family: var(--ff-serif); font-size: 0.95rem; font-weight: 300;
+      color: rgba(245,237,224,0.5);
+      transition: color 0.2s;
+    }
+    .footer-links a:hover { color: var(--cream); }
+    .footer-bottom {
+      display: flex; align-items: center; justify-content: space-between;
+      padding-top: 2rem; flex-wrap: wrap; gap: 1rem;
+    }
+    .footer-copy {
+      font-size: 0.72rem; color: rgba(245,237,224,0.3); letter-spacing: 0.05em;
+    }
+    .footer-socials { display: flex; gap: 0.75rem; }
+    .footer-social {
+      width: 2rem; height: 2rem;
+      border: 1px solid rgba(245,237,224,0.15);
+      display: flex; align-items: center; justify-content: center;
+      color: rgba(245,237,224,0.4); font-size: 0.8rem;
+      transition: all 0.3s;
+    }
+    .footer-social:hover { border-color: var(--caramel); color: var(--caramel); }
+
+    /* ─── Mobile ────────────────────────────────────────── */
+    @media (max-width: 900px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .hero-visual { display: none; }
+      .about-grid { grid-template-columns: 1fr; }
+      .about-imgs { display: none; }
+      .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
+      .footer-top { grid-template-columns: 1fr; gap: 2rem; }
+      .gallery-grid {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: auto;
+      }
+      .gallery-item { grid-column: span 1 !important; grid-row: span 1 !important; height: 200px; }
+      .nav-links, .nav-cta { display: none; }
+      .hamburger { display: flex; }
+    }
+    @media (max-width: 600px) {
+      .form-row { grid-template-columns: 1fr; }
+      .hero-h1 { font-size: 2.5rem; }
+      .about-stats { grid-template-columns: 1fr 1fr; }
+    }
+
+    /* ─── Mobile Nav Overlay ────────────────────────────── */
+    .mobile-nav {
+      position: fixed; inset: 0; background: var(--espresso); z-index: 200;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      gap: 2.5rem; opacity: 0; pointer-events: none;
+      transition: opacity 0.4s;
+    }
+    .mobile-nav.open { opacity: 1; pointer-events: all; }
+    .mobile-nav a {
+      font-family: var(--ff-display);
+      font-size: 2.5rem; font-weight: 700;
+      color: var(--cream); letter-spacing: 0.02em;
+      transition: color 0.2s;
+    }
+    .mobile-nav a:hover { color: var(--caramel); }
+    .mobile-close {
+      position: absolute; top: 1.5rem; right: 1.5rem;
+      font-size: 1.5rem; color: var(--cream); cursor: pointer;
+      background: none; border: none;
+    }
+
+    /* ─── Scroll Animation ──────────────────────────────── */
+    .reveal {
+      opacity: 0; transform: translateY(30px);
+      transition: opacity 0.7s var(--ease-expo), transform 0.7s var(--ease-expo);
+    }
+    .reveal.visible { opacity: 1; transform: none; }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+  </style>
+</head>
+<body>
+
+<!-- ── MOBILE NAV ─────────────────────────────────────── -->
+<div class="mobile-nav" id="mobileNav">
+  <button class="mobile-close" onclick="closeMobileNav()">✕</button>
+  <a href="#home" onclick="closeMobileNav()">Home</a>
+  <a href="#about" onclick="closeMobileNav()">Our Story</a>
+  <a href="#menu" onclick="closeMobileNav()">Menu</a>
+  <a href="#gallery" onclick="closeMobileNav()">Gallery</a>
+  <a href="#contact" onclick="closeMobileNav()">Visit Us</a>
+</div>
+
+<!-- ── NAVIGATION ─────────────────────────────────────── -->
+<nav id="mainNav">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="#home" class="nav-logo">Brewed<span>&</span>Co.</a>
+      <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">Our Story</a></li>
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#contact">Visit Us</a></li>
+      </ul>
+      <a href="#contact" class="nav-cta">Order Now</a>
+      <div class="hamburger" onclick="openMobileNav()">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- ── HERO ───────────────────────────────────────────── -->
+<section id="home" class="grain-overlay">
+  <div class="hero-bg"></div>
+  <div class="hero-circles">
+    <div class="hero-circle"></div>
+    <div class="hero-circle"></div>
+    <div class="hero-circle"></div>
+  </div>
+  <div class="hero-content">
+    <div class="container">
+      <div class="hero-grid">
+        <div class="hero-text">
+          <div class="hero-eyebrow">
+            <div class="hero-eyebrow-line"></div>
+            <span class="label" style="color:var(--gold)">Est. 2018 · Quezon City</span>
+          </div>
+          <h1 class="hero-h1">
+            Your neighborhood's<br>
+            <em>favorite corner</em><br>
+            since 2018
+          </h1>
+          <p class="hero-sub">
+            Handcrafted espresso, freshly baked pastries, and a warm place to slow down. Life's better with a good cup in hand.
+          </p>
+          <div class="hero-actions">
+            <a href="#menu" class="btn btn-primary"><span>View Our Menu</span></a>
+            <a href="#contact" class="btn btn-outline">Find Us</a>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="hero-img-wrap">
+            <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=700&q=80" alt="Café atmosphere — handcrafted latte" />
+          </div>
+          <div class="hero-img-accent"></div>
+          <div class="hero-img-accent2"></div>
+          <div class="hero-badge">
+            <div class="hero-badge-num">4.9★</div>
+            <div class="hero-badge-txt">Google Reviews</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <div class="hero-scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- ── MARQUEE ─────────────────────────────────────────── -->
+<div class="marquee-strip">
+  <div class="marquee-inner">
+    <!-- repeated for seamless loop -->
+    <div class="marquee-item">Specialty Coffee <span class="marquee-dot"></span></div>
+    <div class="marquee-item">Freshly Baked Pastries <span class="marquee-dot"></span></div>
+    <div class="marquee-item">Warm & Cozy Atmosphere <span class="marquee-dot"></span></div>
+    <div class="marquee-item">All-Day Breakfast <span class="marquee-dot"></span></div>
+    <div class="marquee-item">Single-Origin Beans <span class="marquee-dot"></span></div>
+    <div class="marquee-item">Plant Milk Available <span class="marquee-dot"></span></div>
+    <div class="marquee-item">Specialty Coffee <span class="marquee-dot"></span></div>
+    <div class="marquee-item">Freshly Baked Pastries <span class="marquee-dot"></span></div>
+    <div class="marquee-item">Warm & Cozy Atmosphere <span class="marquee-dot"></span></div>
+    <div class="marquee-item">All-Day Breakfast <span class="marquee-dot"></span></div>
+    <div class="marquee-item">Single-Origin Beans <span class="marquee-dot"></span></div>
+    <div class="marquee-item">Plant Milk Available <span class="marquee-dot"></span></div>
+  </div>
+</div>
+
+<!-- ── ABOUT ───────────────────────────────────────────── -->
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-imgs reveal">
+        <img class="about-img-main" src="https://images.unsplash.com/photo-1559925393-8be0ec4767c8?w=600&q=80" alt="Café interior" />
+        <img class="about-img-second" src="https://images.unsplash.com/photo-1511920170033-f8396924c348?w=400&q=80" alt="Barista at work" />
+        <div class="about-img-line"></div>
+      </div>
+      <div class="about-text">
+        <span class="label reveal">Our Story</span>
+        <div class="divider" style="margin: 0.75rem 0;"></div>
+        <h2 class="about-h2 reveal reveal-delay-1">
+          Brewed from <em>passion,</em><br>served with heart
+        </h2>
+        <p class="about-body reveal reveal-delay-2">
+          What started as a tiny corner kiosk with a secondhand espresso machine has grown into a beloved neighborhood gathering place. We opened our doors in 2018 with one simple belief: that a great cup of coffee can turn a stranger's day around.
+        </p>
+        <p class="about-body reveal reveal-delay-2">
+          Every bean we use is sourced from local farmers, roasted in small batches, and pulled with care. This isn't just a café — it's your third place.
+        </p>
+        <div class="vibes reveal reveal-delay-2">
+          <span class="vibe-tag">☕ Cozy & Intimate</span>
+          <span class="vibe-tag">💻 Laptop-Friendly</span>
+          <span class="vibe-tag">🌿 Rustic / Earthy</span>
+          <span class="vibe-tag">👨‍👩‍👧 Family-Friendly</span>
+        </div>
+        <div class="about-stats reveal reveal-delay-3">
+          <div>
+            <div class="stat-num">6+</div>
+            <div class="stat-label">Years Open</div>
+          </div>
+          <div>
+            <div class="stat-num">40k</div>
+            <div class="stat-label">Cups Served</div>
+          </div>
+          <div>
+            <div class="stat-num">12</div>
+            <div class="stat-label">Menu Items</div>
+          </div>
+        </div>
+        <div class="reveal reveal-delay-3">
+          <a href="#contact" class="btn btn-primary"><span>Visit Us Today</span></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── MENU ────────────────────────────────────────────── -->
+<section id="menu">
+  <div class="menu-bg-text">Menu</div>
+  <div class="container">
+    <div class="menu-header reveal">
+      <span class="label">What We Serve</span>
+      <h2 class="menu-h2">Our <em>handcrafted</em> menu</h2>
+      <p class="menu-desc">Made fresh every morning. Every item is crafted with the finest ingredients and a whole lot of love.</p>
+    </div>
+    <div class="menu-tabs reveal">
+      <button class="menu-tab active" data-panel="espresso">Espresso Drinks</button>
+      <button class="menu-tab" data-panel="coldbrew">Cold Brew</button>
+      <button class="menu-tab" data-panel="noncoffee">Non-Coffee</button>
+      <button class="menu-tab" data-panel="pastries">Pastries</button>
+    </div>
+    <div class="menu-grid reveal reveal-delay-1">
+      <!-- Espresso -->
+      <div class="menu-panel active" id="espresso" data-panel-id="espresso">
+        <div class="menu-card">
+          <div class="menu-card-top">
+            <div class="menu-item-name">Classic Espresso</div>
+            <div class="menu-price">₱90</div>
+          </div>
+          <div class="menu-item-desc">Pure, concentrated, and bold. Double shot of our house-blend single origin.</div>
+          <div class="menu-badges"><span class="menu-badge">Vegan</span><span class="menu-badge">Best Seller</span></div>
+        </div>
+        <div class="menu-card">
+          <div class="menu-card-top">
+            <div class="menu-item-name">Signature Latte</div>
+            <div class="menu-price">₱150</div>
+          </div>
+          <div class="menu-item-desc">Silky steamed milk with a double ristretto pull, topped with our signature latte art.</div>
+          <div class="menu-badges"><span class="menu-badge">Plant Milk Available</span></div>
+        </div>
+        <div class="menu-card">
+          <div class="menu-card-top">
+            <div class="menu-item-name">Honey Oat Flat White</div>
+            <div class="menu-price">₱160</div>
+          </div>
+          <div class="menu-item-desc">Espresso with creamy oat milk and a drizzle of raw wildflower honey.</div>
+          <div class="menu-badges"><span class="menu-badge">Dairy-Free</span><span class="menu-badge">Fan Favorite</span></div>
+        </div>
+        <div class="menu-card">
+          <div class="menu-card-top">
+            <div class="menu-item-name">Salted Caramel Macchiato</div>
+            <div class="menu-price">₱165</div>
+          </div>
+          <div class="menu-item-desc">Espresso over vanilla foam, caramel drizzle, and a pinch of sea salt.</div>
+          <div class="menu-badges"><span class="menu-badge">Sweet Pick</span></div>
+        </div>
+        <div class="menu-card">
+          <div class="menu-card-top">
+            <div class="menu-item-name">Café Americano</div>
+            <div class="menu-price">₱110</div>
+          </div>
+          <div class="menu-item-desc">Long-pulled espresso diluted with hot water for a clean, bold cup.</div>
+          <div class="menu-badges"><span class="menu-badge">Vegan</span><span class="menu-badge">Sugar-Free Option</span></div>
+        </div>
+        <div class="menu-card">
+          <div class="menu-card-top">
+            <div class="menu-item-name">Cortado</div>
+            <div class="menu-price">₱130</div>
+          </div>
+          <div class="menu-item-desc">Equal parts espresso and warm milk, no foam. Coffee-forward and smooth.</div>
+          <div class="menu-badges"><span class="menu-badge">Barista's Choice</span></div>
+        </div>
+      </div>
+      <!-- Cold Brew -->
+      <div class="menu-panel" id="coldbrew" data-panel-id="coldbrew">
+        <div class="menu-card">
+          <div class="menu-card-top">
+            <div class="menu-item-name">Classic Cold Brew</div>
+            <div class="menu-price">₱155</div>
+          </div>
+          <div class="menu-item-desc">Steeped for 18 hours. Smooth, low-acid, and served over crystal-clear ice.</div>
+          <div class="menu-badges"><span class="menu-badge">Vegan</span></div>
+        </div>
+        <div class="menu-card">
+          <div class="menu-card-top">
+            <div class="menu-item-name">Brown Sugar Cold Brew</div>
+            <div class="menu-price">₱175</div>
+          </div>
+          <div class="menu-item-desc">House cold brew with hand-stirred brown sugar syrup and oat milk foam.</div>
+          <div class="menu-badges"><span class="menu-badge">Best Seller</span><span class="menu-badge">Dairy-Free</span></div>
+        </div>
+        <div class="menu-card">
+          <div class="menu-card-top">
+            <div class="menu-item-name">Salted Cream Cold Brew</div>
+            <div class="menu-price">₱185</div>
+          </div>
+          <div class="menu-item-desc">Cold brew topped with a whipped salted cream float. Sweet, salty, addictive.</div>
+          <div class="menu-badges"><span class="menu-badge">Fan Favorite</span></div>
+        </div>
+      </div>
+      <!-- Non-Coffee -->
+      <div class="menu-panel" id="noncoffee" data-panel-id="noncoffee">
+        <div class="menu-card">
+          <div class="menu-card-top">
+            <div class="menu-item-name">Matcha Latte</div>
+            <div class="menu-price">₱160</div>
+          </div>
+          <div class="menu-item-desc">Ceremonial-grade matcha whisked with steamed oat milk and a touch of honey.</div>
+          <div class="menu-badges"><span class="menu-badge">Vegan</span><span class="menu-badge">Dairy-Free</span></div>
+        </div>
+        <div class="menu-card">
+          <div class="menu-card-top">
+            <div class="menu-item-name">Strawberry Hojicha</div>
+            <div class="menu-price">₱165</div>
+          </div>
+          <div class="menu-item-desc">Roasted hojicha with fresh strawberry compote and creamy milk foam.</div>
+          <div class="menu-badges"><span class="menu-badge">Seasonal</span></div>
+        </div>
+        <div class="menu-card">
+          <div class="menu-card-top">
+            <div class="menu-item-name">Steamed Chocolate</div>
+            <div class="menu-price">₱140</div>
+          </div>
+          <div class="menu-item-desc">Rich Belgian dark chocolate melted into steamed whole milk. Like a hug in a cup.</div>
+          <div class="menu-badges"><span class="menu-badge">Family Fave</span></div>
+        </div>
+      </div>
+      <!-- Pastries -->
+      <div class="menu-panel" id="pastries" data-panel-id="pastries">
+        <div class="menu-card">
+          <div class="menu-card-top">
+            <div class="menu-item-name">Butter Croissant</div>
+            <div class="menu-price">₱75</div>
+          </div>
+          <div class="menu-item-desc">Laminated daily, baked fresh each morning. Perfectly flaky, golden, and buttery.</div>
+          <div class="menu-badges"><span class="menu-badge">Vegetarian</span><span class="menu-badge">Baked Fresh</span></div>
+        </div>
+        <div class="menu-card">
+          <div class="menu-card-top">
+            <div class="menu-item-name">Banana Walnut Loaf</div>
+            <div class="menu-price">₱85</div>
+          </div>
+          <div class="menu-item-desc">Moist, dense, and made with overripe Lakatan bananas and toasted walnuts.</div>
+          <div class="menu-badges"><span class="menu-badge">Vegetarian</span><span class="menu-badge">House-Made</span></div>
+        </div>
+        <div class="menu-card">
+          <div class="menu-card-top">
+            <div class="menu-item-name">Kouign-Amann</div>
+            <div class="menu-price">₱95</div>
+          </div>
+          <div class="menu-item-desc">A Breton classic with layers of dough, butter, and caramelized sugar. Our signature pastry.</div>
+          <div class="menu-badges"><span class="menu-badge">Signature</span><span class="menu-badge">Vegetarian</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="menu-footer reveal">
+      <a href="#contact" class="btn btn-outline" style="border-color:rgba(196,129,58,0.4); color:var(--gold);">
+        <span>Request Full Menu PDF</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ── GALLERY ─────────────────────────────────────────── -->
+<section id="gallery">
+  <div class="container">
+    <div class="gallery-header">
+      <span class="label reveal">Our Space</span>
+      <h2 class="about-h2 reveal reveal-delay-1" style="margin-top:0.75rem;">
+        Come in, <em>stay a while</em>
+      </h2>
+    </div>
+    <div class="gallery-grid reveal">
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=700&q=80" alt="Café interior seating" />
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=600&q=80" alt="Latte art" />
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1601050690597-df0568f70950?w=500&q=80" alt="Pastry display" />
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=500&q=80" alt="Coffee beans" />
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1525610553991-2bede1a236e2?w=600&q=80" alt="Barista at work" />
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CONTACT ─────────────────────────────────────────── -->
+<section id="contact">
+  <div class="container">
+    <div class="contact-grid">
+      <div class="contact-info">
+        <span class="label reveal">Find Us</span>
+        <h2 class="contact-h2 reveal reveal-delay-1">
+          We'd love to<br><em>see you here</em>
+        </h2>
+        <p class="contact-body reveal reveal-delay-2">
+          Whether you're stopping in for a quick pick-me-up or settling in for the afternoon, there's always a seat with your name on it at Brewed & Co.
+        </p>
+        <div class="contact-details reveal reveal-delay-2">
+          <div class="contact-detail">
+            <div class="contact-icon">📍</div>
+            <div>
+              <div class="contact-detail-label">Address</div>
+              <div class="contact-detail-val">123 Katipunan Ave., Loyola Heights, Quezon City<br><small style="color:var(--warm-gray); font-size:0.85em;">Near Ateneo Gate 2</small></div>
+            </div>
+          </div>
+          <div class="contact-detail">
+            <div class="contact-icon">📞</div>
+            <div>
+              <div class="contact-detail-label">Phone</div>
+              <div class="contact-detail-val">+63 917 123 4567</div>
+            </div>
+          </div>
+          <div class="contact-detail">
+            <div class="contact-icon">📧</div>
+            <div>
+              <div class="contact-detail-label">Email</div>
+              <div class="contact-detail-val">hello@brewedandco.ph</div>
+            </div>
+          </div>
+          <div class="contact-detail">
+            <div class="contact-icon">🕐</div>
+            <div>
+              <div class="contact-detail-label">Opening Hours</div>
+              <div class="hours-grid">
+                <div class="hours-row"><span>Mon – Fri</span><span>7:00 AM – 9:00 PM</span></div>
+                <div class="hours-row"><span>Saturday</span><span>7:00 AM – 10:00 PM</span></div>
+                <div class="hours-row"><span>Sunday</span><span>8:00 AM – 8:00 PM</span></div>
+                <div class="hours-row"><span>Holidays</span><span style="color:var(--caramel)">May vary</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="map-wrap reveal reveal-delay-3">
+          <div class="map-placeholder">
+            <div class="map-placeholder-icon">🗺️</div>
+            <div class="map-placeholder-txt">Google Maps Embedded Here</div>
+            <div style="font-size:0.7rem; color:var(--warm-gray); margin-top:0.25rem;">123 Katipunan Ave., Quezon City</div>
+          </div>
+        </div>
+        <div class="socials reveal reveal-delay-3">
+          <a href="#" class="social-link" aria-label="Facebook">f</a>
+          <a href="#" class="social-link" aria-label="Instagram">ig</a>
+          <a href="#" class="social-link" aria-label="TikTok">tt</a>
+          <a href="#" class="social-link" aria-label="Google Business">g</a>
+        </div>
+      </div>
+      <div class="contact-form-wrap reveal reveal-delay-1">
+        <div class="form-title">Send Us a Message</div>
+        <div class="form-subtitle">Reservations, events, feedback — we're all ears.</div>
+        <form id="contactForm" onsubmit="handleSubmit(event)">
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Name *</label>
+              <input type="text" class="form-input" placeholder="Your full name" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Email *</label>
+              <input type="email" class="form-input" placeholder="you@email.com" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Phone</label>
+            <input type="tel" class="form-input" placeholder="+63 9XX XXX XXXX" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Subject *</label>
+            <select class="form-select form-input" required>
+              <option value="" disabled selected>Select a topic…</option>
+              <option>Reservation</option>
+              <option>Event Booking / Catering</option>
+              <option>Feedback</option>
+              <option>General Inquiry</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Message *</label>
+            <textarea class="form-textarea" placeholder="Tell us what you have in mind…" required></textarea>
+          </div>
+          <button type="submit" class="form-submit">Send Message</button>
+        </form>
+        <div class="form-success" id="formSuccess">
+          <div class="form-success-icon">☕</div>
+          <div class="form-title" style="font-size:1.2rem;">Message sent!</div>
+          <p class="form-subtitle">We'll get back to you within 24 hours. See you soon.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ──────────────────────────────────────────── -->
+<footer>
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="footer-logo">Brewed<span>&</span>Co.</div>
+        <p class="footer-tagline">Your neighborhood's favorite corner. Where every cup is crafted with intention and every seat feels like home.</p>
+        <div class="footer-socials">
+          <a href="#" class="footer-social" aria-label="Facebook">f</a>
+          <a href="#" class="footer-social" aria-label="Instagram">ig</a>
+          <a href="#" class="footer-social" aria-label="TikTok">tt</a>
+          <a href="#" class="footer-social" aria-label="Google Business">g</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Quick Links</div>
+        <ul class="footer-links">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">Our Story</a></li>
+          <li><a href="#menu">Menu</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="#contact">Visit Us</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Visit Us</div>
+        <ul class="footer-links">
+          <li><a href="#">123 Katipunan Ave., QC</a></li>
+          <li><a href="#">+63 917 123 4567</a></li>
+          <li><a href="#">hello@brewedandco.ph</a></li>
+          <li><a href="#" style="color:var(--caramel)">Mon–Fri 7am–9pm</a></li>
+          <li><a href="#" style="color:var(--caramel)">Sat 7am–10pm · Sun 8am–8pm</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2025 Brewed & Co. All rights reserved. · Designed with ☕ in QC</div>
+      <div class="footer-copy">Privacy Policy · Terms of Service</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // ── Nav scroll effect ──────────────────────────────
+  const nav = document.getElementById('mainNav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // ── Mobile nav ────────────────────────────────────
+  function openMobileNav() {
+    document.getElementById('mobileNav').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeMobileNav() {
+    document.getElementById('mobileNav').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  // ── Menu tabs ─────────────────────────────────────
+  const tabs = document.querySelectorAll('.menu-tab');
+  const panels = document.querySelectorAll('.menu-panel');
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      tabs.forEach(t => t.classList.remove('active'));
+      panels.forEach(p => p.classList.remove('active'));
+      tab.classList.add('active');
+      document.getElementById(tab.dataset.panel).classList.add('active');
+    });
+  });
+
+  // ── Scroll reveal ─────────────────────────────────
+  const revealEls = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  revealEls.forEach(el => observer.observe(el));
+
+  // ── Contact form ──────────────────────────────────
+  function handleSubmit(e) {
+    e.preventDefault();
+    document.getElementById('contactForm').style.display = 'none';
+    document.getElementById('formSuccess').style.display = 'block';
+  }
+</script>
+</body>
+</html>
